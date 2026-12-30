@@ -1,0 +1,58 @@
+(* Epoch mode: key-compromise impersonation *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun kdfE(key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ctB: ctT));
+  let ssB = kemdec(skMe, ctB) in
+  new rA[]: rand; new nB[]: nonce;
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ctB), me, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, ctA, tk, mac(km(k), (tagB, th, tk))));
+  in(c, tauA: bitstring);
+  if tauA = mac(km(k), (tagA, th)) then
+  event bCommit(xA, me, ks(k)).
+query attacker(secA).
+query k: key; inj-event(aCommit(idA, idB, k)) ==> inj-event(bRunning(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new ktk: key;
+  out(c, (kempk(skA), kempk(skB), skA));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA))) )

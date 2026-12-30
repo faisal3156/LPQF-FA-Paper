@@ -1,0 +1,56 @@
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new ske: skey; new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, kempk(ske), ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, cte: ctT, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let sse = kemdec(ske, cte) in let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ek: pkey, ctB: ctT));
+  if ek <> kempk(skMe) && ek <> pkA then
+  let ssB = kemdec(skMe, ctB) in
+  new re[]: rand; new rA[]: rand; new nB[]: nonce;
+  let cte = kemct(ek, re) in let sse = kemss(ek, re) in
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ek, ctB), me, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, cte, ctA, tk, mac(km(k), (tagB, th, tk))));
+  event bCommit(xA, me, ks(k)).
+query k: key; event(bCommit(idA, idB, k)) ==> event(aRunning(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new skC: skey; new ktk: key;
+  out(c, (kempk(skA), kempk(skB), skC));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA)))
+  | (!FogI(idA, skA, idC, kempk(skC))) | (!FogR(idB, skB, ktk, idC, kempk(skC))) )

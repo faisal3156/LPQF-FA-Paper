@@ -1,0 +1,50 @@
+free c: channel.
+type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): bitstring.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secR: bitstring [private].
+event raIRun(bitstring, bitstring, key). event raICommit(bitstring, bitstring, key).
+event raRRun(bitstring, bitstring, key). event raRCommit(bitstring, bitstring, key).
+query attacker(secR).
+query k: key; inj-event(raICommit(idA, idB, k)) ==> inj-event(raRRun(idA, idB, k)).
+query k: key; event(raRCommit(idA, idB, k)) ==> event(raIRun(idA, idB, k)).
+let RaI(me: bitstring, peer: bitstring, kr: key, tk: bitstring) =
+  new nA2: nonce;
+  let body = (me, nA2, tk) in
+  event raIRun(me, peer, kdf2(kr, nA2, nA2));
+  out(c, (body, mac(kmacr(kr), body)));
+  in(c, (nB2: nonce, tk2: bitstring, mu2: bitstring));
+  let k2 = kdf2(kr, nA2, nB2) in
+  if mu2 = mac(km(k2), (body, nB2, tk2)) then
+  event raICommit(me, peer, k2);
+  out(c, senc(k2, secR)).
+let RaR(me: bitstring, ktk: key, ktk2: key) =
+  in(c, ((xA: bitstring, nA2: nonce, tk: bitstring), mu: bitstring));
+  let (=xA, k2b(kr)) = sdec(ktk, tk) in
+  if mu = mac(kmacr(kr), (xA, nA2, tk)) then
+  new nB2: nonce;
+  let k2 = kdf2(kr, nA2, nB2) in
+  event raRCommit(xA, me, kdf2(kr, nA2, nA2));
+  event raRRun(xA, me, k2);
+  let tk2 = senc(ktk2, (xA, k2b(kres(k2)))) in
+  out(c, (nB2, tk2, mac(km(k2), ((xA, nA2, tk), nB2, tk2)))).
+process
+  new kr: key; new ktk: key; new ktk2: key;
+  let tk = senc(ktk, (idA, k2b(kr))) in
+  out(c, tk);
+  ( (!RaI(idA, idB, kr, tk)) | (!RaR(idB, ktk, ktk2)) )
