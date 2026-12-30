@@ -1,0 +1,98 @@
+{
+ "depth": 6,
+ "variant": "nograce",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 351493,
+ "seconds": 390.3,
+ "violations": {
+  "P1": 0,
+  "P2": 1692,
+  "P3": 0,
+  "P4": 0,
+  "PersistGame": 2002,
+  "PersistRev": 0,
+  "P2_nonevict": 1590,
+  "PersistAny": 10573,
+  "MissAny": 4088
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'Dfast', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'okfast'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'okfast'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'DfullLost', 'Xfull')",
+    "[('X', 'ok'), ('D', 'okfast'), ('D', 'lost'), ('X', 'rej:identity proof invalid')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [],
+  "PersistGame": [
+   [
+    "('Dfast', 'Xfast', 'Dfull', 'Xfast')",
+    "[('D', 'okfast'), ('X', 'ok'), ('D', 'ok'), ('X', 'ok')]"
+   ],
+   [
+    "('Dfast', 'Xfast', 'DfullLost', 'Xfast')",
+    "[('D', 'okfast'), ('X', 'ok'), ('D', 'lost'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'okfast'), ('D', 'ok'), ('X', 'ok')]"
+   ]
+  ],
+  "PersistRev": [],
+  "P2_nonevict": [
+   [
+    "('Xfull', 'Dfast', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'okfast'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'okfast'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'DfullLost', 'Xfull')",
+    "[('X', 'ok'), ('D', 'okfast'), ('D', 'lost'), ('X', 'rej:identity proof invalid')]"
+   ]
+  ],
+  "PersistAny": [
+   [
+    "('Xfull', 'Dfast', 'Xorig')",
+    "[('X', 'ok'), ('D', 'okfast'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'okfast'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('D', 'okfast'), ('X', 'ok')]"
+   ]
+  ],
+  "MissAny": [
+   [
+    "('Xfull', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'okfast'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('D', 'okfast'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xorig', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'okfast'), ('X', 'rej:identity proof invalid')]"
+   ]
+  ]
+ }
+}

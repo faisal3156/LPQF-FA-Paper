@@ -1,0 +1,49 @@
+{
+ "depth": 7,
+ "variant": "noproof",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 156117,
+ "seconds": 218.9,
+ "violations": {
+  "P1": 0,
+  "P2": 17,
+  "P3": 0,
+  "P4": 4320
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok-fallback'), ('X', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [
+   [
+    "('Xfast', 'Xfast', 'Xfast', 'Xfast', 'Xfast', 'Xfull', 'Xfull', 'Xfull', 'Xfast', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Xfast', 'Xfast', 'Xfast', 'Xfast', 'Xfull', 'Xfull', 'Xfull', 'Xfast', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Xfast', 'Xfast', 'Xfast', 'Xfast', 'Xfull', 'Xfull', 'Xfull', 'Xfast', 'Dfull', 'Dfull')",
+    "[('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym'), ('D', 'rej:stale/replayed device request')]"
+   ]
+  ]
+ }
+}

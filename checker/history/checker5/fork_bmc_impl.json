@@ -1,0 +1,34 @@
+{
+ "depth": 7,
+ "variant": "impl",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 394384,
+ "seconds": 841.5,
+ "violations": {
+  "P1": 0,
+  "P2": 1,
+  "P3": 0,
+  "P4": 0,
+  "PersistGame": 0,
+  "PersistRev": 0,
+  "P2_nonevict": 0
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfast', 'Dfast', 'DfullLost', 'Dfull', 'Dfull', 'Dfull', 'Dfast', 'Dfull', 'Dfull', 'Dfull', 'DfullLost', 'Xorig', 'Xorig', 'Xorig', 'Dfast')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('D', 'lost'), ('D', 'ok'), ('D', 'ok'), ('D', 'ok'), ('D', 'ok'), ('D', 'ok'), ('D', 'ok'), ('D', 'ok'), ('D', 'lost'), ('X', 'rej:identity proof invalid'), ('X', 'rej:challenge already used'), ('X', 'rej:challenge already used'), ('D', 'ok-fallback')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [],
+  "PersistGame": [],
+  "PersistRev": [],
+  "P2_nonevict": []
+ }
+}

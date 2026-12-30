@@ -1,0 +1,81 @@
+{
+ "depth": 7,
+ "variant": "nograce",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 394384,
+ "seconds": 531.6,
+ "violations": {
+  "P1": 0,
+  "P2": 12571,
+  "P3": 0,
+  "P4": 0,
+  "PersistGame": 36215,
+  "PersistRev": 2751,
+  "P2_nonevict": 12516
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xorig', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [],
+  "PersistGame": [
+   [
+    "('Xfull', 'Dfull', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'Xorig')",
+    "[('X', 'ok'), ('D', 'lost'), ('X', 'ok')]"
+   ]
+  ],
+  "PersistRev": [
+   [
+    "('Xfast', 'Dfast', 'Xfull', 'Dfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok'), ('D', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Xfull', 'Dfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok'), ('D', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Xfull', 'DfullLost')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok'), ('D', 'lost')]"
+   ]
+  ],
+  "P2_nonevict": [
+   [
+    "('Xfull', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xorig', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ]
+  ]
+ }
+}

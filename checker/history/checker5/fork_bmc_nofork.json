@@ -1,0 +1,68 @@
+{
+ "depth": 7,
+ "variant": "nofork",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 394384,
+ "seconds": 938.3,
+ "violations": {
+  "P1": 0,
+  "P2": 54318,
+  "P3": 0,
+  "P4": 113507,
+  "PersistGame": 0,
+  "PersistRev": 0,
+  "P2_nonevict": 48708
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [
+   [
+    "('Dfull', 'Xfull', 'Dfull')",
+    "[('D', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Dfull', 'Xfull', 'Dfast')",
+    "[('D', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Dfull', 'Xfull', 'DfullLost')",
+    "[('D', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "PersistGame": [],
+  "PersistRev": [],
+  "P2_nonevict": [
+   [
+    "('Xfull', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'rej:unknown pseudonym')]"
+   ]
+  ]
+ }
+}

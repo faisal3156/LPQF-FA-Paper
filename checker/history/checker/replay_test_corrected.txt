@@ -1,0 +1,35 @@
+python 3.13.18 | machine x86_64 | QUICK False | seeds 30 | out /home/claude/replaytest/lpqf_out
+PQClean avx2 build OK: /home/claude/replaytest/lpqf_out/pqclean/libpqclean_avx2.so
+symmetric costs source: C/OpenSSL (contexts reused) {'sha256': 0.339, 'hmac': 0.442, 'hkdf': 1.704, 'aead_seal': 0.636, 'aead_open': 0.61, 'aead_1kb': 0.691, 'parse': 0.001, 'hkdf32': 0.812} | python-wrapper values: {'sha256': 0.36, 'hmac': 1.33, 'hkdf': 5.66, 'aead_seal': 1.92, 'aead_open': 1.55, 'aead_1kb': 1.71, 'parse': 0.18, 'hkdf32': 2.99}
+kem512_kg       6.66
+kem512_enc      6.83
+kem512_dec      7.02
+kem768_kg      12.42
+kem768_enc     10.46
+kem768_dec     10.92
+kem1024_kg     14.10
+kem1024_enc    14.48
+kem1024_dec    17.74
+dsa44_sign     58.56
+dsa44_ver      21.86
+dsa65_sign     85.23
+dsa65_ver      36.17
+x25519_kg      26.40
+x25519_dh      26.93
+ecdsa_sign     23.55
+ecdsa_ver      60.88
+sha256          0.34
+hmac            0.44
+hkdf            1.70
+hkdf32          0.81
+aead_seal       0.64
+aead_open       0.61
+aead_1kb        0.69
+parse           0.00
+RLWE portable costs (us): {'rlwe_pm': 25.55, 'rlwe_samp': 8.56, 'rlwe_pa': 1.17, 'rlwe_cha': 0.7, 'rlwe_mod2': 1.26}
+ML-KEM-1024 AVX2 speed-up 6.96x; Cortex-M4/portable-x86 factor kappa = 256
+RLWE fog (us): {'rlwe_pm': 3.67, 'rlwe_samp': 1.23, 'rlwe_pa': 0.17, 'rlwe_cha': 0.1, 'rlwe_mod2': 0.18} | device (ms): {'rlwe_pm': 6.529, 'rlwe_samp': 2.187, 'rlwe_pa': 0.298, 'rlwe_cha': 0.179, 'rlwe_mod2': 0.321}
+LPQF-FA functional test passed; measured message sizes (bytes): {'m1': 1628, 'm2': 1696, 'm3': 36, 'r1': 160, 'r2': 144, 'd_req': 860, 'd_rep': 52, 'f_req': 92, 'f_rep': 52}
+LPQF-FA-E functional test passed; measured message sizes (bytes): {'m1': 832, 'm2': 928, 'm3': 36}
+in successful attacks: 0 / 2000
+out successful attacks: 0 / 2000

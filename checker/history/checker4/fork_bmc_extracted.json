@@ -1,0 +1,42 @@
+{
+ "depth": 7,
+ "variant": "extracted",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 394384,
+ "seconds": 519.5,
+ "violations": {
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "P4": 0,
+  "PersistGame": 23533,
+  "PersistRev": 0,
+  "P2_nonevict": 0
+ },
+ "examples": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "PersistGame": [
+   [
+    "('Xfull', 'Dfull', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'Xorig')",
+    "[('X', 'ok'), ('D', 'lost'), ('X', 'ok')]"
+   ]
+  ],
+  "PersistRev": [],
+  "P2_nonevict": []
+ }
+}

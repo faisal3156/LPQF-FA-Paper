@@ -1,0 +1,22 @@
+{
+ "depth": 7,
+ "variant": "extracted",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000
+ },
+ "traces": 116669,
+ "seconds": 238.0,
+ "violations": {
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "P4": 0
+ },
+ "examples": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": []
+ }
+}

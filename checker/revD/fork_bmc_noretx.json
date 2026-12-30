@@ -1,0 +1,85 @@
+{
+ "depth": 6,
+ "variant": "noretx",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 351493,
+ "seconds": 436.6,
+ "violations": {
+  "P1": 0,
+  "P2": 485,
+  "P3": 1025,
+  "P4": 0,
+  "PersistGame": 0,
+  "PersistRev": 0,
+  "P2_nonevict": 0,
+  "PersistAny": 336,
+  "MissAny": 122
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfast', 'DfullLost', 'Xsync', 'Xfast')",
+    "[('X', 'ok'), ('D', 'lost'), ('S', 'sync'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfast', 'Xsync', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('S', 'sync'), ('D', 'ok'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfast', 'Xsync', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('S', 'sync'), ('D', 'ok-fallback'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ]
+  ],
+  "P3": [
+   [
+    "('DwRetx', 'Dfull', 'Ndeliver')",
+    "[('D', 'ok'), ('D', 'ok'), ('N', 'fork')]"
+   ],
+   [
+    "('DwRetx', 'Dfast', 'Ndeliver')",
+    "[('D', 'ok'), ('D', 'okfast'), ('N', 'fork')]"
+   ],
+   [
+    "('DwRetx', 'DfullRetx', 'Ndeliver')",
+    "[('D', 'ok'), ('D', 'ok'), ('N', 'fork')]"
+   ]
+  ],
+  "P4": [],
+  "PersistGame": [],
+  "PersistRev": [],
+  "P2_nonevict": [],
+  "PersistAny": [
+   [
+    "('Xfast', 'Mforge', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'okfast'), ('X', 'ok')]"
+   ],
+   [
+    "('Mforge', 'Xfast', 'Dfast', 'Xfull')",
+    "[('M', 'forged'), ('X', 'ok'), ('D', 'okfast'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Mforge', 'Dfast', 'Xfull', 'Dfull')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'okfast'), ('X', 'ok'), ('D', 'fork')]"
+   ]
+  ],
+  "MissAny": [
+   [
+    "('Xfast', 'Mforge', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'okfast'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Mforge', 'Xfast', 'Dfast', 'Xfast')",
+    "[('M', 'forged'), ('X', 'ok'), ('D', 'okfast'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfast', 'Mforge', 'Dfast', 'Xfast', 'Dfull')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'okfast'), ('X', 'rej:grace step: full (ML-KEM) auth'), ('D', 'ok')]"
+   ]
+  ]
+ }
+}

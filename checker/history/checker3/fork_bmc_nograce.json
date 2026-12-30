@@ -1,0 +1,36 @@
+{
+ "depth": 7,
+ "variant": "nograce",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 156117,
+ "seconds": 235.7,
+ "violations": {
+  "P1": 0,
+  "P2": 4885,
+  "P3": 0,
+  "P4": 0
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('DfullLost', 'Xfull', 'Dfast', 'Xfull')",
+    "[('D', 'lost'), ('X', 'ok'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ]
+  ],
+  "P3": [],
+  "P4": []
+ }
+}

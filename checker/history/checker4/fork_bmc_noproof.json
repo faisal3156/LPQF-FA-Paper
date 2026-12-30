@@ -1,0 +1,68 @@
+{
+ "depth": 7,
+ "variant": "noproof",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 394384,
+ "seconds": 507.0,
+ "violations": {
+  "P1": 0,
+  "P2": 21,
+  "P3": 0,
+  "P4": 4332,
+  "PersistGame": 23533,
+  "PersistRev": 0,
+  "P2_nonevict": 0
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok-fallback'), ('X', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [
+   [
+    "('Dfull', 'Xfull', 'Xorig', 'Xorig', 'Xorig', 'Xorig', 'Dfull')",
+    "[('D', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Dfull', 'Xfull', 'Xorig', 'Xorig', 'Xorig', 'Xorig', 'Dfast')",
+    "[('D', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Dfull', 'Xfull', 'Xorig', 'Xorig', 'Xorig', 'Xorig', 'DfullLost')",
+    "[('D', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "PersistGame": [
+   [
+    "('Xfull', 'Dfull', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'Xorig')",
+    "[('X', 'ok'), ('D', 'lost'), ('X', 'ok')]"
+   ]
+  ],
+  "PersistRev": [],
+  "P2_nonevict": []
+ }
+}

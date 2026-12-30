@@ -1,0 +1,98 @@
+{
+ "depth": 6,
+ "variant": "noretrybind",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 351493,
+ "seconds": 530.6,
+ "violations": {
+  "P1": 0,
+  "P2": 2253,
+  "P3": 0,
+  "P4": 0,
+  "PersistGame": 17671,
+  "PersistRev": 0,
+  "P2_nonevict": 320,
+  "PersistAny": 18007,
+  "MissAny": 442
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'DfullLost', 'Xsync', 'Xfast')",
+    "[('X', 'ok'), ('D', 'lost'), ('S', 'sync'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfull', 'Xsync', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('S', 'sync'), ('D', 'ok'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfull', 'Xsync', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('S', 'sync'), ('D', 'ok-fallback'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [],
+  "PersistGame": [
+   [
+    "('Xfull', 'Dfull', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'Xorig')",
+    "[('X', 'ok'), ('D', 'lost'), ('X', 'ok')]"
+   ]
+  ],
+  "PersistRev": [],
+  "P2_nonevict": [
+   [
+    "('Xfast', 'Mforge', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'ok'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfast', 'Mforge', 'DfullLost', 'Xfast')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'lost'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Mforge', 'Xfast', 'Dfull', 'Xfast')",
+    "[('M', 'forged'), ('X', 'ok'), ('D', 'ok'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ]
+  ],
+  "PersistAny": [
+   [
+    "('Xfull', 'Dfull', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'Dfast', 'Xorig')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'Xorig')",
+    "[('X', 'ok'), ('D', 'lost'), ('X', 'ok')]"
+   ]
+  ],
+  "MissAny": [
+   [
+    "('Xfast', 'Mforge', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'ok'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfast', 'Mforge', 'Dfast', 'Xfast')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'okfast'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ],
+   [
+    "('Xfast', 'Mforge', 'DfullLost', 'Xfast')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'lost'), ('X', 'rej:grace step: full (ML-KEM) auth')]"
+   ]
+  ]
+ }
+}

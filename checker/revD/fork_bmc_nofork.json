@@ -1,0 +1,98 @@
+{
+ "depth": 6,
+ "variant": "nofork",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 351493,
+ "seconds": 910.7,
+ "violations": {
+  "P1": 0,
+  "P2": 11741,
+  "P3": 0,
+  "P4": 59797,
+  "PersistGame": 0,
+  "PersistRev": 0,
+  "P2_nonevict": 7605,
+  "PersistAny": 378,
+  "MissAny": 7933
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfast', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfast', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "P3": [],
+  "P4": [
+   [
+    "('Dfast', 'Xfull', 'Dfull')",
+    "[('D', 'okfast'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Dfast', 'Xfull', 'Dfast')",
+    "[('D', 'okfast'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Dfast', 'Xfull', 'DfullLost')",
+    "[('D', 'okfast'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "PersistGame": [],
+  "PersistRev": [],
+  "P2_nonevict": [
+   [
+    "('Xfast', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfast', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "PersistAny": [
+   [
+    "('Xfast', 'Mforge', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'okfast'), ('X', 'ok')]"
+   ],
+   [
+    "('Mforge', 'Xfast', 'Dfast', 'Xfull')",
+    "[('M', 'forged'), ('X', 'ok'), ('D', 'okfast'), ('X', 'ok')]"
+   ],
+   [
+    "('Xfast', 'Mforge', 'Dfast', 'Xfull', 'Dfull')",
+    "[('X', 'ok'), ('M', 'forged'), ('D', 'okfast'), ('X', 'ok'), ('D', 'rej:unknown pseudonym')]"
+   ]
+  ],
+  "MissAny": [
+   [
+    "('Xfast', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfast', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'ok'), ('X', 'rej:unknown pseudonym')]"
+   ],
+   [
+    "('Xfast', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'ok-fallback'), ('X', 'rej:unknown pseudonym')]"
+   ]
+  ]
+ }
+}

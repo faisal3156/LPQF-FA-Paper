@@ -1,0 +1,49 @@
+{
+ "depth": 7,
+ "variant": "noretx",
+ "extended": {
+  "long_prefix": 6174,
+  "random": 3000,
+  "network_benign": 39448
+ },
+ "traces": 156117,
+ "seconds": 167.7,
+ "violations": {
+  "P1": 0,
+  "P2": 17,
+  "P3": 2873,
+  "P4": 0
+ },
+ "examples": {
+  "P1": [],
+  "P2": [
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfull', 'Xfull')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfull', 'Xfast')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok'), ('X', 'rej:identity proof invalid')]"
+   ],
+   [
+    "('Xfull', 'DfullLost', 'DfullLost', 'DfullLost', 'DfullLost', 'Dfast', 'Xfull')",
+    "[('X', 'ok'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'lost'), ('D', 'ok-fallback'), ('X', 'rej:identity proof invalid')]"
+   ]
+  ],
+  "P3": [
+   [
+    "('DwRetx', 'Dfull', 'Ndeliver')",
+    "[('D', 'ok'), ('D', 'ok'), ('N', 'fork')]"
+   ],
+   [
+    "('DwRetx', 'Dfast', 'Ndeliver')",
+    "[('D', 'ok'), ('D', 'ok'), ('N', 'fork')]"
+   ],
+   [
+    "('DwRetx', 'DfullRetx', 'Ndeliver')",
+    "[('D', 'ok'), ('D', 'ok'), ('N', 'fork')]"
+   ]
+  ],
+  "P4": []
+ }
+}
