@@ -1,0 +1,57 @@
+theory LPQF_FA_Device_Sequencing_RevD
+begin
+
+/*
+  Device-only abstraction used to prove the device-sequencing lemmas of lpqf_fork.spthy. The device control flow is
+  the same as in the main model (request, reply accepted, give up after the window), but a reply may arrive at any time
+  while the device waits and carries a fresh key (no cryptographic checks). Every trace of the main model projects to a trace
+  of this model (keys received by the device are fresh and received once; lemma dev_key_once in the main model), so a
+  property of the device's own actions that holds here also holds in the main model.
+  Each device state carries a fresh id s; every device step consumes one state and produces one (Cons/Prod, Ev).
+*/
+
+restriction OneDevice: "All k1 k2 #i #j. Reg(k1) @ #i & Reg(k2) @ #j ==> #i = #j"
+
+rule Register:
+  [ Fr(~k), Fr(~s) ] --[ Reg(~k), Ev(), Prod(~s) ]-> [ DevSt(~k, ~s) ]
+
+rule Dev_fast_req:
+  [ DevSt(~k, ~s), Fr(~n), Fr(~s2) ] --[ DevReq(~k, ~n), DevFastReq(~k, ~n), Ev(), Cons(~s), Prod(~s2) ]-> [ DevWaitF(~k, ~n, ~s2), Out(~n) ]
+rule Dev_full_req:
+  [ DevSt(~k, ~s), Fr(~n), Fr(~s2) ] --[ DevReq(~k, ~n), DevFullReq(~k, ~n), Ev(), Cons(~s), Prod(~s2) ]-> [ DevWait(~k, ~n, ~s2), Out(~n) ]
+rule Dev_full_retry:
+  [ DevRetry(~k, ~s), Fr(~n), Fr(~s2) ] --[ DevReq(~k, ~n), DevFullReq(~k, ~n), Ev(), Cons(~s), Prod(~s2) ]-> [ DevWait(~k, ~n, ~s2), Out(~n) ]
+
+rule Dev_ok:
+  [ DevWait(~k, n, ~s), Fr(~k2), Fr(~s2) ]
+  --[ DevDone(~k, n, ~k2), End(n), Got(~k2), Ev(), Cons(~s), Prod(~s2) ]-> [ DevSt(~k2, ~s2) ]
+rule Dev_fast_ok:
+  [ DevWaitF(~k, n, ~s), Fr(~k2), Fr(~s2) ]
+  --[ DevDone(~k, n, ~k2), End(n), Got(~k2), Ev(), Cons(~s), Prod(~s2) ]-> [ DevSt(~k2, ~s2) ]
+
+rule Dev_giveup:
+  [ DevWait(~k, n, ~s), Fr(~s2) ] --[ Expire(n), End(n), Ev(), Cons(~s), Prod(~s2) ]-> [ DevRetry(~k, ~s2) ]
+rule Dev_fast_giveup:
+  [ DevWaitF(~k, n, ~s), Fr(~s2) ] --[ Expire(n), End(n), Ev(), Cons(~s), Prod(~s2) ]-> [ DevSt(~k, ~s2) ]
+
+/* the device is single-threaded: no device step happens while a state is held
+   (holds by construction: Register produces one state and every device rule consumes one state and produces one;
+   proved by hand in Appendix B, not mechanized) */
+lemma single_thread [reuse]:
+  "All s #p #c #x. Prod(s) @ #p & Cons(s) @ #c & Ev() @ #x & #p < #x & #x < #c ==> F"
+
+/* proved by hand in Appendix B from single_thread, not mechanized */
+lemma sequential [reuse]:
+  "All g g2 n n2 #r #r2. DevReq(g, n) @ #r & DevReq(g2, n2) @ #r2 & #r < #r2 ==> Ex #e. End(n) @ #e & #e < #r2"
+
+lemma no_return [reuse, use_induction]:
+  "All g n n2 k #r #d. DevReq(g, n) @ #r & DevDone(g, n2, k) @ #d ==> #r < #d"
+
+lemma left_requests_ended:
+  "All g n n2 k #r #d. DevReq(g, n) @ #r & DevDone(g, n2, k) @ #d ==> n = n2 | (Ex #e. End(n) @ #e & #e < #d)"
+
+/* rev. D: after a full request on a step, the device sends no fast request on that step */
+lemma fast_not_after_full [use_induction]:
+  "All g n nf #r #rf. DevFullReq(g, n) @ #r & DevFastReq(g, nf) @ #rf ==> #rf < #r"
+
+end
