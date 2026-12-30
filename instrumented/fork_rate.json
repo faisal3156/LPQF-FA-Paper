@@ -1,0 +1,92 @@
+[
+ {
+  "test": "Post-compromise healing (stolen K_D, one full auth)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 0
+ },
+ {
+  "test": "Active PCS: stolen K_D, adversary authenticates first (1 step)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Active PCS: stolen K_D, adversary 3 steps ahead",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Active PCS: stolen K_D, adversary 12 steps ahead (> history)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Active PCS: stolen K_D and extracted K_id, 12 steps ahead",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Forced quarantine after healing (stolen K_D, no K_id)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 0
+ },
+ {
+  "test": "Forced quarantine after healing with secure-element answers stored during compromise",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 0
+ },
+ {
+  "test": "Active PCS: stolen K_D, device's next contact on the fast path",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Thief re-enters through the grace step after the device healed (retry binding)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Thief copies the device's KEM ciphertext without the KEM secret (possession tag)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 0
+ },
+ {
+  "test": "Thief impersonates the fog on the fast path, then re-uses the step after the device's full first use (first-use binding)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Thief impersonates the fog over 3 fast contacts, then the device runs a full step (thief must be out)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Thief answers the device's identity challenge with a junk proof first (challenge burning)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Thief holds a step skipped by a look-ahead acceptance (skipped steps count as used)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 200
+ },
+ {
+  "test": "Thief transplants a withheld device request onto another step it holds (tag bound to the pseudonym)",
+  "attempts": 200,
+  "accepted": 0,
+  "alarm_raised": 0
+ }
+]
