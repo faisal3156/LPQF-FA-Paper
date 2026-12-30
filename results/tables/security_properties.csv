@@ -1,0 +1,18 @@
+Property,ours,ours_e,pqcaie,kemtls_pdk,edhoc_kem,qrsc,qsdta,opuf
+Standardized PQ primitives (FIPS 203/204),Y,Y,Y,Y,Y,-,-,Y
+PQ mutual authentication,Y,Y,Y,Y,Y,Y,Y,P
+Forward secrecy (F2F),Y,P (epoch),Y,Y,Y,P,P,P
+KCI resistance,Y,Y,Y,Y,Y,P,P,P
+Explicit key confirmation,Y,Y,Y,Y,Y,Y,Y,Y
+No online signature,Y,Y,-,Y,Y,Y,Y,-
+Symmetric 1-RTT re-authentication,Y,Y,Y (PSK),Y (PSK),-,-,-,-
+Device credential forward secrecy,Y,Y,-,n/a,n/a,-,-,P
+"Device post-compromise security (active, with fork detection)",Y,Y,-,n/a,n/a,-,-,-
+Session unlinkability (protocol layer; vs. adversaries without K_id),Y,Y,-,-,-,Y,Y,Y
+Handover without master-key transfer,Y,Y,n/a,n/a,n/a,-,-,-
+Fog-local (no cloud on auth path),Y,Y,Y,Y,Y,Y,-,-
+No long-term reconciliation key reuse,Y,Y,Y,Y,Y,-,-,Y
+Per-patient session isolation with clinical scheduling,Y,Y,-,-,-,-,-,-
+Computational proof,ROM (+QROM via [HKSU20]),ROM,-,Y,-,ROR,ROR,-
+Automated formal verification,ProVerif,ProVerif,-,-,-,Scyther,-,-
+F2F identity protection (identifiers encrypted),-,-,P (passive),P (client),Y,n/a,n/a,n/s

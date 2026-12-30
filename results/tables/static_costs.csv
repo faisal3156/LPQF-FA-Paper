@@ -1,0 +1,12 @@
+scheme,family,F2F msgs,F2F RTT,F2F bytes,F2F compute (us),Re-auth bytes,Re-auth compute (us),D2F bytes (device link),D2F bytes (fog-cloud),D2F device compute (ms),D2F fog compute (us),Fast re-auth bytes (device link),Fast re-auth device compute (ms),D2F cloud compute (us),Online signatures (F2F)
+LPQF-FA,F2F+D2F,3,1.5,3360,108.4,304.0,27.0,932,0,8.43,37.5,144.0,1.619,0.0,0
+LPQF-FA-E (epoch FS),F2F,3,1.5,1796,79.9,304.0,27.0,932,0,8.43,37.5,144.0,1.619,0.0,0
+LPQF-FA (ML-KEM-768),F2F,3,1.5,4704,152.0,304.0,27.0,932,0,8.43,37.5,144.0,1.619,0.0,0
+PQCAIE [IoT'24],F2F+D2F,5,2.5,15065,407.2,742.0,38.8,15065,0,114.82,203.8,742.0,1.702,0.0,2
+KEMTLS-PDK [ESORICS'21],F2F,5,2.5,7233,174.1,742.0,38.8,0,0,0.0,0.0,,,0.0,0
+EDHOC-KEM [IETF'26],F2F,3,1.5,3179,145.8,,,0,0,0.0,0.0,,,0.0,0
+QRSC-IoTH [TNSE'25],D2F,3,1.5,1230,75.3,,,1230,0,27.01,41.5,,,0.0,0
+QS-DTA [JBHI'26],D2F,3,1.5,1228,61.3,,,168,1228,3.38,35.2,,,30.8,0
+OPUF-Hybrid [IoTM'26],F2F+D2F,3,1.5,4721,414.5,,,156,4685,0.82,142.9,,,269.9,1
+QRSC-IoTH [TNSE'25] (std. encoding),ablation,3,1.5,4044,75.3,,,4044,0,27.01,41.5,,,0.0,0
+QS-DTA [JBHI'26] (std. encoding),ablation,3,1.5,4044,61.3,,,168,4044,3.38,35.2,,,30.8,0

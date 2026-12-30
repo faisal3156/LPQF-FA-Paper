@@ -1,0 +1,176 @@
+cohort,model,budget,coverage,warm
+Vital signs (ward/ICU),Rule,0.05,0.0,0.03998203054806829
+Vital signs (ward/ICU),Rule,0.1,0.0,0.03998203054806829
+Vital signs (ward/ICU),Rule,0.2,0.5,0.16846361185983827
+Vital signs (ward/ICU),Rule,0.3,0.625,0.24528301886792453
+Vital signs (ward/ICU),Rule,0.4,0.875,0.33423180592991913
+Vital signs (ward/ICU),Persistence (last value),0.05,0.0,0.021114106019766397
+Vital signs (ward/ICU),Persistence (last value),0.1,0.0,0.04672057502246182
+Vital signs (ward/ICU),Persistence (last value),0.2,0.5,0.16846361185983827
+Vital signs (ward/ICU),Persistence (last value),0.3,0.625,0.24528301886792453
+Vital signs (ward/ICU),Persistence (last value),0.4,0.875,0.33423180592991913
+Vital signs (intra-operative),Rule,0.05,0.07468423942888523,0.04473497196443303
+Vital signs (intra-operative),Rule,0.1,0.2531576057111477,0.09388818924341122
+Vital signs (intra-operative),Rule,0.2,0.5875892366831411,0.1944008886026799
+Vital signs (intra-operative),Rule,0.3,0.9373970345963756,0.29444489958446773
+Vital signs (intra-operative),Rule,0.4,0.9659527732015376,0.38904755281794123
+Vital signs (intra-operative),Persistence (last value),0.05,0.05216913783635365,0.03897353434857079
+Vital signs (intra-operative),Persistence (last value),0.1,0.2372322899505766,0.09717281836039088
+Vital signs (intra-operative),Persistence (last value),0.2,0.5903349807797913,0.19498579645587757
+Vital signs (intra-operative),Persistence (last value),0.3,0.9362987369577156,0.2903010084421065
+Vital signs (intra-operative),Persistence (last value),0.4,0.9626578802855574,0.39206163823735063
+Vital signs (intra-operative),Logistic regression,0.05,0.21252059308072488,0.044399650198430465
+Vital signs (intra-operative),Logistic regression,0.1,0.37177375068643603,0.094004408719128
+Vital signs (intra-operative),Logistic regression,0.2,0.6062602965403624,0.1983390141159032
+Vital signs (intra-operative),Logistic regression,0.3,0.7770455793520044,0.29742278549504736
+Vital signs (intra-operative),Logistic regression,0.4,0.8874244920373421,0.39679805818213687
+Vital signs (intra-operative),Gradient-boosted trees,0.05,0.4211971444261395,0.04982386081098331
+Vital signs (intra-operative),Gradient-boosted trees,0.1,0.6650192202086765,0.09955055451931816
+Vital signs (intra-operative),Gradient-boosted trees,0.2,0.8934651290499726,0.19920970756512577
+Vital signs (intra-operative),Gradient-boosted trees,0.3,0.9599121361889071,0.29952807271909754
+Vital signs (intra-operative),Gradient-boosted trees,0.4,0.9868204283360791,0.3944622372439599
+Vital signs (intra-operative),Ensemble (LR + GBT),0.05,0.30807248764415157,0.045140787510788406
+Vital signs (intra-operative),Ensemble (LR + GBT),0.1,0.5453047775947282,0.09558385044649237
+Vital signs (intra-operative),Ensemble (LR + GBT),0.2,0.8555738605161999,0.1969081808984718
+Vital signs (intra-operative),Ensemble (LR + GBT),0.3,0.9544206479956068,0.29728179793434173
+Vital signs (intra-operative),Ensemble (LR + GBT),0.4,0.9807797913234486,0.39489282087530414
+Vital signs (intra-operative),Tuned GBT,0.05,0.4173531026908292,0.04789004494454807
+Vital signs (intra-operative),Tuned GBT,0.1,0.6611751784733663,0.09874463913852789
+Vital signs (intra-operative),Tuned GBT,0.2,0.8912685337726524,0.19988416157174457
+Vital signs (intra-operative),Tuned GBT,0.3,0.9604612850082372,0.2984554241153507
+Vital signs (intra-operative),Tuned GBT,0.4,0.985722130697419,0.39167106458944995
+Vital signs (intra-operative),GRU (deep temporal),0.05,0.34980779791323446,0.05185293854276019
+Vital signs (intra-operative),GRU (deep temporal),0.1,0.5980230642504119,0.10853946413295508
+Vital signs (intra-operative),GRU (deep temporal),0.2,0.8434925864909391,0.21014386446903893
+Vital signs (intra-operative),GRU (deep temporal),0.3,0.9494783086216365,0.314878569700249
+Vital signs (intra-operative),GRU (deep temporal),0.4,0.9796814936847886,0.42149755462791666
+Vital signs (intra-operative),TCN (deep temporal),0.05,0.3833058758923668,0.06823226366960136
+Vital signs (intra-operative),TCN (deep temporal),0.1,0.5996705107084019,0.12407476913286934
+Vital signs (intra-operative),TCN (deep temporal),0.2,0.814936847885777,0.21658356656613365
+Vital signs (intra-operative),TCN (deep temporal),0.3,0.9121361889071938,0.3026545671396101
+Vital signs (intra-operative),TCN (deep temporal),0.4,0.9654036243822076,0.39690665670862635
+Vital signs (intra-operative),Deep ensemble (GRU + tuned GBT),0.05,0.3953871499176277,0.047853845435718245
+Vital signs (intra-operative),Deep ensemble (GRU + tuned GBT),0.1,0.6814936847885777,0.10648561831618937
+Vital signs (intra-operative),Deep ensemble (GRU + tuned GBT),0.2,0.8956617243272927,0.20900834303416663
+Vital signs (intra-operative),Deep ensemble (GRU + tuned GBT),0.3,0.9648544755628775,0.3101993068746678
+Vital signs (intra-operative),Deep ensemble (GRU + tuned GBT),0.4,0.985172981878089,0.4054154465209414
+Vital signs (intra-operative),Deep ensemble (GRU + TCN + tuned GBT),0.05,0.45689181768259196,0.06224600805153286
+Vital signs (intra-operative),Deep ensemble (GRU + TCN + tuned GBT),0.1,0.6842394288852279,0.11401892662740608
+Vital signs (intra-operative),Deep ensemble (GRU + TCN + tuned GBT),0.2,0.8720483250961011,0.20909026823836044
+Vital signs (intra-operative),Deep ensemble (GRU + TCN + tuned GBT),0.3,0.9555189456342669,0.3073776504232485
+Vital signs (intra-operative),Deep ensemble (GRU + TCN + tuned GBT),0.4,0.9840746842394289,0.4031463088885036
+Vital signs (intra-operative),Stacked ensemble (LR meta-learner),0.05,0.3882482152663372,0.044222463128895016
+Vital signs (intra-operative),Stacked ensemble (LR meta-learner),0.1,0.6798462383305875,0.10098138773674956
+Vital signs (intra-operative),Stacked ensemble (LR meta-learner),0.2,0.9044481054365733,0.20425858642823258
+Vital signs (intra-operative),Stacked ensemble (LR meta-learner),0.3,0.9654036243822076,0.3027974599376225
+Vital signs (intra-operative),Stacked ensemble (LR meta-learner),0.4,0.9873695771554091,0.3972648413223109
+ECG rhythm,Rule,0.05,0.1786833855799373,0.04149735004712153
+ECG rhythm,Rule,0.1,0.26802507836990597,0.0941619967369605
+ECG rhythm,Rule,0.2,0.3949843260188088,0.20003850791945765
+ECG rhythm,Rule,0.3,0.542319749216301,0.2949301283935104
+ECG rhythm,Rule,0.4,0.6692789968652038,0.399641268329263
+ECG rhythm,Persistence (last value),0.05,0.28683385579937304,0.04555081525318957
+ECG rhythm,Persistence (last value),0.1,0.5313479623824452,0.10173184300929257
+ECG rhythm,Persistence (last value),0.2,0.7382445141065831,0.20060599304830717
+ECG rhythm,Persistence (last value),0.3,0.8040752351097179,0.2925284502589151
+ECG rhythm,Persistence (last value),0.4,0.8322884012539185,0.39229436264326467
+ECG rhythm,Logistic regression,0.05,0.31504702194357365,0.04789169140969386
+ECG rhythm,Logistic regression,0.1,0.5391849529780565,0.09981658069942542
+ECG rhythm,Logistic regression,0.2,0.768025078369906,0.19888327033572825
+ECG rhythm,Logistic regression,0.3,0.8479623824451411,0.27848319331988935
+ECG rhythm,Logistic regression,0.4,0.890282131661442,0.3749860662133541
+ECG rhythm,Gradient-boosted trees,0.05,0.3981191222570533,0.05066831507585047
+ECG rhythm,Gradient-boosted trees,0.1,0.5721003134796239,0.09316889776147384
+ECG rhythm,Gradient-boosted trees,0.2,0.7554858934169278,0.19125262208530516
+ECG rhythm,Gradient-boosted trees,0.3,0.8448275862068966,0.2780170448211915
+ECG rhythm,Gradient-boosted trees,0.4,0.890282131661442,0.3546680718679381
+ECG rhythm,Ensemble (LR + GBT),0.05,0.3824451410658307,0.047111399357525764
+ECG rhythm,Ensemble (LR + GBT),0.1,0.5987460815047022,0.09956323912404617
+ECG rhythm,Ensemble (LR + GBT),0.2,0.7774294670846394,0.1992379485412592
+ECG rhythm,Ensemble (LR + GBT),0.3,0.8510971786833855,0.2802565843475441
+ECG rhythm,Ensemble (LR + GBT),0.4,0.8934169278996865,0.356329992602426
+ECG rhythm,Tuned GBT,0.05,0.38087774294670845,0.047283671628783656
+ECG rhythm,Tuned GBT,0.1,0.5705329153605015,0.09280408589292771
+ECG rhythm,Tuned GBT,0.2,0.7664576802507836,0.192671334907429
+ECG rhythm,Tuned GBT,0.3,0.8510971786833855,0.2733150251821526
+ECG rhythm,Tuned GBT,0.4,0.8934169278996865,0.3541715223801948
+ECG rhythm,GRU (deep temporal),0.05,0.2962382445141066,0.040889330266211325
+ECG rhythm,GRU (deep temporal),0.1,0.5532915360501567,0.09525643234259888
+ECG rhythm,GRU (deep temporal),0.2,0.7774294670846394,0.20725367598625874
+ECG rhythm,GRU (deep temporal),0.3,0.8557993730407524,0.2914644156423222
+ECG rhythm,GRU (deep temporal),0.4,0.8887147335423198,0.3738916306077158
+ECG rhythm,TCN (deep temporal),0.05,0.36990595611285265,0.05207689423495911
+ECG rhythm,TCN (deep temporal),0.1,0.5956112852664577,0.11499680789615022
+ECG rhythm,TCN (deep temporal),0.2,0.7601880877742947,0.21134767584438746
+ECG rhythm,TCN (deep temporal),0.3,0.8338557993730408,0.29467678681813114
+ECG rhythm,TCN (deep temporal),0.4,0.8761755485893417,0.37846191262755746
+ECG rhythm,Deep ensemble (GRU + tuned GBT),0.05,0.3557993730407524,0.04519613704765862
+ECG rhythm,Deep ensemble (GRU + tuned GBT),0.1,0.5846394984326019,0.09761757582513352
+ECG rhythm,Deep ensemble (GRU + tuned GBT),0.2,0.7946708463949843,0.20148762173062698
+ECG rhythm,Deep ensemble (GRU + tuned GBT),0.3,0.8667711598746082,0.27733808939917515
+ECG rhythm,Deep ensemble (GRU + tuned GBT),0.4,0.8981191222570533,0.3521042551251001
+ECG rhythm,Deep ensemble (GRU + TCN + tuned GBT),0.05,0.38087774294670845,0.047901825072709035
+ECG rhythm,Deep ensemble (GRU + TCN + tuned GBT),0.1,0.6003134796238244,0.10075901135983624
+ECG rhythm,Deep ensemble (GRU + TCN + tuned GBT),0.2,0.7899686520376176,0.20724354232324357
+ECG rhythm,Deep ensemble (GRU + TCN + tuned GBT),0.3,0.8526645768025078,0.2834588218603379
+ECG rhythm,Deep ensemble (GRU + TCN + tuned GBT),0.4,0.9028213166144201,0.3697469624345112
+ECG rhythm,Stacked ensemble (LR meta-learner),0.05,0.36990595611285265,0.046189236023145286
+ECG rhythm,Stacked ensemble (LR meta-learner),0.1,0.5956112852664577,0.09930989754866691
+ECG rhythm,Stacked ensemble (LR meta-learner),0.2,0.7758620689655172,0.19790030502325676
+ECG rhythm,Stacked ensemble (LR meta-learner),0.3,0.8526645768025078,0.27434865880969994
+ECG rhythm,Stacked ensemble (LR meta-learner),0.4,0.8949843260188087,0.3447776167651321
+ICU bedside alarms,Rule,0.05,0.058666666666666666,0.04666666666666667
+ICU bedside alarms,Rule,0.1,0.11733333333333333,0.09794444444444445
+ICU bedside alarms,Rule,0.2,0.264,0.19877777777777778
+ICU bedside alarms,Rule,0.3,0.38666666666666666,0.29383333333333334
+ICU bedside alarms,Rule,0.4,0.49066666666666664,0.3958333333333333
+ICU bedside alarms,Persistence (last value),0.05,0.05733333333333333,0.04811111111111111
+ICU bedside alarms,Persistence (last value),0.1,0.06,0.048666666666666664
+ICU bedside alarms,Persistence (last value),0.2,0.244,0.188
+ICU bedside alarms,Persistence (last value),0.3,0.38,0.29005555555555557
+ICU bedside alarms,Persistence (last value),0.4,0.48133333333333334,0.3861111111111111
+ICU bedside alarms,Logistic regression,0.05,0.37466666666666665,0.04627777777777778
+ICU bedside alarms,Logistic regression,0.1,0.7106666666666667,0.09688888888888889
+ICU bedside alarms,Logistic regression,0.2,0.948,0.19816666666666666
+ICU bedside alarms,Logistic regression,0.3,0.9813333333333333,0.29405555555555557
+ICU bedside alarms,Logistic regression,0.4,0.9866666666666667,0.36038888888888887
+ICU bedside alarms,Gradient-boosted trees,0.05,0.62,0.04861111111111111
+ICU bedside alarms,Gradient-boosted trees,0.1,0.8453333333333334,0.10138888888888889
+ICU bedside alarms,Gradient-boosted trees,0.2,0.9306666666666666,0.19816666666666666
+ICU bedside alarms,Gradient-boosted trees,0.3,0.9826666666666667,0.28655555555555556
+ICU bedside alarms,Gradient-boosted trees,0.4,0.9986666666666667,0.36433333333333334
+ICU bedside alarms,Ensemble (LR + GBT),0.05,0.552,0.04777777777777778
+ICU bedside alarms,Ensemble (LR + GBT),0.1,0.8093333333333333,0.09894444444444445
+ICU bedside alarms,Ensemble (LR + GBT),0.2,0.952,0.19744444444444445
+ICU bedside alarms,Ensemble (LR + GBT),0.3,0.984,0.29205555555555557
+ICU bedside alarms,Ensemble (LR + GBT),0.4,0.9866666666666667,0.3274444444444444
+ICU bedside alarms,Tuned GBT,0.05,0.4786666666666667,0.03422222222222222
+ICU bedside alarms,Tuned GBT,0.1,0.7733333333333333,0.095
+ICU bedside alarms,Tuned GBT,0.2,0.9186666666666666,0.2006111111111111
+ICU bedside alarms,Tuned GBT,0.3,0.996,0.2907777777777778
+ICU bedside alarms,Tuned GBT,0.4,0.9973333333333333,0.32
+ICU bedside alarms,GRU (deep temporal),0.05,0.86,0.1635
+ICU bedside alarms,GRU (deep temporal),0.1,0.872,0.17605555555555555
+ICU bedside alarms,GRU (deep temporal),0.2,0.9213333333333333,0.21688888888888888
+ICU bedside alarms,GRU (deep temporal),0.3,0.992,0.2823333333333333
+ICU bedside alarms,GRU (deep temporal),0.4,0.9986666666666667,0.2931666666666667
+ICU bedside alarms,TCN (deep temporal),0.05,0.6413333333333333,0.06994444444444445
+ICU bedside alarms,TCN (deep temporal),0.1,0.876,0.127
+ICU bedside alarms,TCN (deep temporal),0.2,0.9653333333333334,0.20844444444444443
+ICU bedside alarms,TCN (deep temporal),0.3,0.9893333333333333,0.2771111111111111
+ICU bedside alarms,TCN (deep temporal),0.4,1.0,0.31822222222222224
+ICU bedside alarms,Deep ensemble (GRU + tuned GBT),0.05,0.724,0.08222222222222222
+ICU bedside alarms,Deep ensemble (GRU + tuned GBT),0.1,0.8213333333333334,0.12666666666666668
+ICU bedside alarms,Deep ensemble (GRU + tuned GBT),0.2,0.9173333333333333,0.20722222222222222
+ICU bedside alarms,Deep ensemble (GRU + tuned GBT),0.3,0.9986666666666667,0.2826111111111111
+ICU bedside alarms,Deep ensemble (GRU + tuned GBT),0.4,0.9986666666666667,0.2838888888888889
+ICU bedside alarms,Deep ensemble (GRU + TCN + tuned GBT),0.05,0.7346666666666667,0.07766666666666666
+ICU bedside alarms,Deep ensemble (GRU + TCN + tuned GBT),0.1,0.8573333333333333,0.12666666666666668
+ICU bedside alarms,Deep ensemble (GRU + TCN + tuned GBT),0.2,0.9346666666666666,0.20816666666666667
+ICU bedside alarms,Deep ensemble (GRU + TCN + tuned GBT),0.3,0.9973333333333333,0.2815
+ICU bedside alarms,Deep ensemble (GRU + TCN + tuned GBT),0.4,1.0,0.29244444444444445
+ICU bedside alarms,Stacked ensemble (LR meta-learner),0.05,0.656,0.07027777777777777
+ICU bedside alarms,Stacked ensemble (LR meta-learner),0.1,0.8306666666666667,0.12811111111111112
+ICU bedside alarms,Stacked ensemble (LR meta-learner),0.2,0.9213333333333333,0.20644444444444446
+ICU bedside alarms,Stacked ensemble (LR meta-learner),0.3,0.9986666666666667,0.2816666666666667
+ICU bedside alarms,Stacked ensemble (LR meta-learner),0.4,1.0,0.2886111111111111

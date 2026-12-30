@@ -1,0 +1,9 @@
+,C_openssl_ctx_reused_us,C_openssl_oneshot_us,python_wrapper_us
+sha256,1.003,,1.287
+hmac,1.678,3.186,3.855
+hkdf,5.909,11.912,15.558
+aead_seal,1.315,,5.069
+aead_open,1.283,,3.62
+aead_1kb,1.618,,4.243
+parse,0.005,,0.363
+hkdf32,2.918,,7.718

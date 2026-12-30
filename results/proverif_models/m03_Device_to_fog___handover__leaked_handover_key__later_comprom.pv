@@ -1,0 +1,54 @@
+(* Device-to-fog + handover (leaked handover key, later compromise) *)
+free c: channel.
+type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): bitstring.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secD: bitstring [private].
+event dRunning(bitstring, bitstring, bitstring). event fCommit(bitstring, bitstring, bitstring).
+event dCommit(bitstring, bitstring, key). event fRunning(bitstring, bitstring, key).
+query attacker(secD).
+query m: bitstring; event(fCommit(idD, idF, m)) ==> event(dRunning(idD, idF, m)).
+query m: bitstring; event(fCommit(idD, idV, m)) ==> event(dRunning(idD, idV, m)).
+query f: bitstring, k: key; inj-event(dCommit(idD, f, k)) ==> inj-event(fRunning(idD, f, k)).
+let Dev(dev: bitstring, kd: key, pkF: pkey, fid: bitstring, kauth: key) =
+  new r: rand; new n: nonce;
+  let ct = kemct(pkF, r) in let ss = kemss(pkF, r) in
+  let msg = (h(k2b(kd)), n, ct) in
+  event dRunning(dev, fid, msg);
+  out(c, (msg, mac(kauth, (fid, pk2b(pkF), msg))));
+  in(c, (nF: nonce, mu: bitstring));
+  let ki = kdfd(ss, kauth, n, nF) in
+  if mu = mac(ki, (msg, nF)) then
+  event dCommit(dev, fid, ki);
+  out(c, senc(ki, secD)).
+let FogD(dev: bitstring, kauth: key, skF: skey, fid: bitstring) =
+  in(c, ((p: bitstring, n: nonce, ct: bitstring), mu: bitstring));
+  let msg = (p, n, ct) in
+  if mu = mac(kauth, (fid, pk2b(kempk(skF)), msg)) then
+  event fCommit(dev, fid, msg);
+  let ss = kemdec(skF, ct) in
+  new nF: nonce;
+  let ki = kdfd(ss, kauth, n, nF) in
+  event fRunning(dev, fid, ki);
+  out(c, (nF, mac(ki, (msg, nF)))).
+process
+  new skF: skey; new skV: skey; new kd: key;
+  out(c, (kempk(skF), kempk(skV), hk(kd, idC)));
+  ( (!Dev(idD, kd, kempk(skF), idF, kd)) | (!FogD(idD, kd, skF, idF))
+  | (!Dev(idD, kd, kempk(skV), idV, hk(kd, idV))) | (!FogD(idD, hk(kd, idV), skV, idV))
+  | (phase 1; out(c, (skF, skV, rat(kd)))) )

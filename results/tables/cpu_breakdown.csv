@@ -1,0 +1,10 @@
+key,asym_us,sym_us,hmac_calls
+ours,85.6,22.9,12
+ours_e,57.0,22.9,12
+ours768,129.1,22.9,12
+pqcaie,368.4,38.8,20
+kemtls_pdk,126.0,48.1,24
+edhoc_kem,85.6,60.2,28
+qrsc,56.2,19.1,0
+qsdta,47.3,14.1,0
+opuf,395.4,19.1,8

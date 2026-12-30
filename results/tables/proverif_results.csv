@@ -1,0 +1,24 @@
+model,query,result,seconds
+F2F: secrecy + forward secrecy + mutual injective agreement,not attacker_bitstring_p1(secA[]),true,1.16
+F2F: secrecy + forward secrecy + mutual injective agreement,"inj-event(aCommit(idA[],idB[],k_4)) ==> inj-event(bRunning(idA[],idB[],k_4))",true,1.16
+F2F: secrecy + forward secrecy + mutual injective agreement,"inj-event(bCommit(idA[],idB[],k_4)) ==> inj-event(aRunning(idA[],idB[],k_4))",true,1.16
+F2F: key-compromise impersonation (attacker holds dk_A),not attacker_bitstring(secA[]),true,0.56
+F2F: key-compromise impersonation (attacker holds dk_A),"inj-event(aCommit(idA[],idB[],k_2)) ==> inj-event(bRunning(idA[],idB[],k_2))",true,0.56
+Ticket re-authentication,not attacker(secR[]),true,0.03
+Ticket re-authentication,"inj-event(raICommit(idA[],idB[],k)) ==> inj-event(raRRun(idA[],idB[],k))",true,0.03
+Ticket re-authentication,"event(raRCommit(idA[],idB[],k)) ==> event(raIRun(idA[],idB[],k))",true,0.03
+"Device-to-fog + handover (leaked handover key, later compromise)",not attacker_p1(secD[]),true,0.08
+"Device-to-fog + handover (leaked handover key, later compromise)","event(fCommit(idD[],idF[],m)) ==> event(dRunning(idD[],idF[],m))",true,0.08
+"Device-to-fog + handover (leaked handover key, later compromise)","event(fCommit(idD[],idV[],m)) ==> event(dRunning(idD[],idV[],m))",true,0.08
+"Device-to-fog + handover (leaked handover key, later compromise)","inj-event(dCommit(idD[],f,k)) ==> inj-event(fRunning(idD[],f,k))",true,0.08
+"Device fast path (symmetric, ratcheted credential leaked later)",not attacker_p1(secF[]),true,0.03
+"Device fast path (symmetric, ratcheted credential leaked later)","event(fCommit(idD[],idF[],m)) ==> event(dRunning(idD[],idF[],m))",true,0.03
+"Device fast path (symmetric, ratcheted credential leaked later)","inj-event(dCommit(idD[],idF[],k)) ==> inj-event(fRunning(idD[],idF[],k))",true,0.03
+Epoch mode: secrecy after rotation + mutual injective agreement,not attacker_bitstring_p1(secA[]),true,0.17
+Epoch mode: secrecy after rotation + mutual injective agreement,"inj-event(aCommit(idA[],idB[],k_4)) ==> inj-event(bRunning(idA[],idB[],k_4))",true,0.17
+Epoch mode: secrecy after rotation + mutual injective agreement,"inj-event(bCommit(idA[],idB[],k_4)) ==> inj-event(aRunning(idA[],idB[],k_4))",true,0.17
+Epoch mode: key-compromise impersonation,not attacker_bitstring(secA[]),true,0.06
+Epoch mode: key-compromise impersonation,"inj-event(aCommit(idA[],idB[],k_2)) ==> inj-event(bRunning(idA[],idB[],k_2))",true,0.06
+Negative control: honest run is reachable,"not event(bCommit(idA[],idB[],k_4))",false,0.06
+Negative control: no key confirmation from A (attack expected),"event(bCommit(idA[],idB[],k_4)) ==> event(aRunning(idA[],idB[],k_4))",false,0.06
+"Negative control: epoch mode, same-epoch keys leaked (attack expected; FS is epoch-granular)",not attacker_bitstring_p1(secA[]),false,0.04

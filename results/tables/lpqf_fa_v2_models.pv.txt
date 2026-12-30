@@ -1,0 +1,579 @@
+(* ===== F2F: secrecy + forward secrecy + mutual injective agreement ===== *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new ske: skey; new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, kempk(ske), ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, cte: ctT, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let sse = kemdec(ske, cte) in let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ek: pkey, ctB: ctT));
+  if ek <> kempk(skMe) && ek <> pkA then
+  let ssB = kemdec(skMe, ctB) in
+  new re[]: rand; new rA[]: rand; new nB[]: nonce;
+  let cte = kemct(ek, re) in let sse = kemss(ek, re) in
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ek, ctB), me, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, cte, ctA, tk, mac(km(k), (tagB, th, tk))));
+  in(c, tauA: bitstring);
+  if tauA = mac(km(k), (tagA, th)) then
+  event bCommit(xA, me, ks(k)).
+query attacker(secA).
+query k: key; inj-event(aCommit(idA, idB, k)) ==> inj-event(bRunning(idA, idB, k)).
+query k: key; inj-event(bCommit(idA, idB, k)) ==> inj-event(aRunning(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new skC: skey; new ktk: key;
+  out(c, (kempk(skA), kempk(skB), skC));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA)))
+  | (!FogI(idA, skA, idC, kempk(skC))) | (!FogR(idB, skB, ktk, idC, kempk(skC)))
+  | (phase 1; out(c, (skA, skB))) )
+
+(* ===== F2F: key-compromise impersonation (attacker holds dk_A) ===== *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new ske: skey; new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, kempk(ske), ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, cte: ctT, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let sse = kemdec(ske, cte) in let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ek: pkey, ctB: ctT));
+  if ek <> kempk(skMe) && ek <> pkA then
+  let ssB = kemdec(skMe, ctB) in
+  new re[]: rand; new rA[]: rand; new nB[]: nonce;
+  let cte = kemct(ek, re) in let sse = kemss(ek, re) in
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ek, ctB), me, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, cte, ctA, tk, mac(km(k), (tagB, th, tk))));
+  in(c, tauA: bitstring);
+  if tauA = mac(km(k), (tagA, th)) then
+  event bCommit(xA, me, ks(k)).
+query attacker(secA).
+query k: key; inj-event(aCommit(idA, idB, k)) ==> inj-event(bRunning(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new ktk: key;
+  out(c, (kempk(skA), kempk(skB), skA));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA))) )
+
+(* ===== Ticket re-authentication ===== *)
+free c: channel.
+type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): bitstring.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secR: bitstring [private].
+event raIRun(bitstring, bitstring, key). event raICommit(bitstring, bitstring, key).
+event raRRun(bitstring, bitstring, key). event raRCommit(bitstring, bitstring, key).
+query attacker(secR).
+query k: key; inj-event(raICommit(idA, idB, k)) ==> inj-event(raRRun(idA, idB, k)).
+query k: key; event(raRCommit(idA, idB, k)) ==> event(raIRun(idA, idB, k)).
+let RaI(me: bitstring, peer: bitstring, kr: key, tk: bitstring) =
+  new nA2: nonce;
+  let body = (me, nA2, tk) in
+  event raIRun(me, peer, kdf2(kr, nA2, nA2));
+  out(c, (body, mac(kmacr(kr), body)));
+  in(c, (nB2: nonce, tk2: bitstring, mu2: bitstring));
+  let k2 = kdf2(kr, nA2, nB2) in
+  if mu2 = mac(km(k2), (body, nB2, tk2)) then
+  event raICommit(me, peer, k2);
+  out(c, senc(k2, secR)).
+let RaR(me: bitstring, ktk: key, ktk2: key) =
+  in(c, ((xA: bitstring, nA2: nonce, tk: bitstring), mu: bitstring));
+  let (=xA, k2b(kr)) = sdec(ktk, tk) in
+  if mu = mac(kmacr(kr), (xA, nA2, tk)) then
+  new nB2: nonce;
+  let k2 = kdf2(kr, nA2, nB2) in
+  event raRCommit(xA, me, kdf2(kr, nA2, nA2));
+  event raRRun(xA, me, k2);
+  let tk2 = senc(ktk2, (xA, k2b(kres(k2)))) in
+  out(c, (nB2, tk2, mac(km(k2), ((xA, nA2, tk), nB2, tk2)))).
+process
+  new kr: key; new ktk: key; new ktk2: key;
+  let tk = senc(ktk, (idA, k2b(kr))) in
+  out(c, tk);
+  ( (!RaI(idA, idB, kr, tk)) | (!RaR(idB, ktk, ktk2)) )
+
+(* ===== Device-to-fog + handover (leaked handover key, later compromise) ===== *)
+free c: channel.
+type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): bitstring.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secD: bitstring [private].
+event dRunning(bitstring, bitstring, bitstring). event fCommit(bitstring, bitstring, bitstring).
+event dCommit(bitstring, bitstring, key). event fRunning(bitstring, bitstring, key).
+query attacker(secD).
+query m: bitstring; event(fCommit(idD, idF, m)) ==> event(dRunning(idD, idF, m)).
+query m: bitstring; event(fCommit(idD, idV, m)) ==> event(dRunning(idD, idV, m)).
+query f: bitstring, k: key; inj-event(dCommit(idD, f, k)) ==> inj-event(fRunning(idD, f, k)).
+let Dev(dev: bitstring, kd: key, pkF: pkey, fid: bitstring, kauth: key) =
+  new r: rand; new n: nonce;
+  let ct = kemct(pkF, r) in let ss = kemss(pkF, r) in
+  let msg = (h(k2b(kd)), n, ct) in
+  event dRunning(dev, fid, msg);
+  out(c, (msg, mac(kauth, (fid, pk2b(pkF), msg))));
+  in(c, (nF: nonce, mu: bitstring));
+  let ki = kdfd(ss, kauth, n, nF) in
+  if mu = mac(ki, (msg, nF)) then
+  event dCommit(dev, fid, ki);
+  out(c, senc(ki, secD)).
+let FogD(dev: bitstring, kauth: key, skF: skey, fid: bitstring) =
+  in(c, ((p: bitstring, n: nonce, ct: bitstring), mu: bitstring));
+  let msg = (p, n, ct) in
+  if mu = mac(kauth, (fid, pk2b(kempk(skF)), msg)) then
+  event fCommit(dev, fid, msg);
+  let ss = kemdec(skF, ct) in
+  new nF: nonce;
+  let ki = kdfd(ss, kauth, n, nF) in
+  event fRunning(dev, fid, ki);
+  out(c, (nF, mac(ki, (msg, nF)))).
+process
+  new skF: skey; new skV: skey; new kd: key;
+  out(c, (kempk(skF), kempk(skV), hk(kd, idC)));
+  ( (!Dev(idD, kd, kempk(skF), idF, kd)) | (!FogD(idD, kd, skF, idF))
+  | (!Dev(idD, kd, kempk(skV), idV, hk(kd, idV))) | (!FogD(idD, hk(kd, idV), skV, idV))
+  | (phase 1; out(c, (skF, skV, rat(kd)))) )
+
+(* ===== Device fast path (symmetric, ratcheted credential leaked later) ===== *)
+free c: channel.
+type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): bitstring.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+fun kdfF(key, nonce, nonce): key.
+free secF: bitstring [private].
+event dRunning(bitstring, bitstring, bitstring). event fCommit(bitstring, bitstring, bitstring).
+event dCommit(bitstring, bitstring, key). event fRunning(bitstring, bitstring, key).
+query attacker(secF).
+query m: bitstring; event(fCommit(idD, idF, m)) ==> event(dRunning(idD, idF, m)).
+query k: key; inj-event(dCommit(idD, idF, k)) ==> inj-event(fRunning(idD, idF, k)).
+let DevF(dev: bitstring, kd: key, fid: bitstring) =
+  new n: nonce;
+  let msg = (h(k2b(kd)), fid, n) in
+  event dRunning(dev, fid, msg);
+  out(c, (msg, mac(kd, (fid, msg))));
+  in(c, (nF: nonce, mu: bitstring));
+  let ki = kdfF(kd, n, nF) in
+  if mu = mac(ki, (msg, nF)) then
+  event dCommit(dev, fid, ki);
+  out(c, senc(ki, secF)).
+let FogF(dev: bitstring, kd: key, fid: bitstring) =
+  in(c, ((p: bitstring, =fid, n: nonce), mu: bitstring));
+  let msg = (p, fid, n) in
+  if mu = mac(kd, (fid, msg)) then
+  event fCommit(dev, fid, msg);
+  new nF: nonce;
+  let ki = kdfF(kd, n, nF) in
+  event fRunning(dev, fid, ki);
+  out(c, (nF, mac(ki, (msg, nF)))).
+process
+  new kd: key;
+  ( (!DevF(idD, kd, idF)) | (!FogF(idD, kd, idF)) | (phase 1; out(c, rat(kd))) )
+
+(* ===== Epoch mode: secrecy after rotation + mutual injective agreement ===== *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun kdfE(key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ctB: ctT));
+  let ssB = kemdec(skMe, ctB) in
+  new rA[]: rand; new nB[]: nonce;
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ctB), me, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, ctA, tk, mac(km(k), (tagB, th, tk))));
+  in(c, tauA: bitstring);
+  if tauA = mac(km(k), (tagA, th)) then
+  event bCommit(xA, me, ks(k)).
+query attacker(secA).
+query k: key; inj-event(aCommit(idA, idB, k)) ==> inj-event(bRunning(idA, idB, k)).
+query k: key; inj-event(bCommit(idA, idB, k)) ==> inj-event(aRunning(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new skC: skey; new ktk: key; new skA2: skey; new skB2: skey;
+  out(c, (kempk(skA), kempk(skB), skC));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA)))
+  | (!FogI(idA, skA, idC, kempk(skC))) | (!FogR(idB, skB, ktk, idC, kempk(skC)))
+  | (phase 1; out(c, (skA2, skB2))) )
+
+(* ===== Epoch mode: key-compromise impersonation ===== *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun kdfE(key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ctB: ctT));
+  let ssB = kemdec(skMe, ctB) in
+  new rA[]: rand; new nB[]: nonce;
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ctB), me, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, ctA, tk, mac(km(k), (tagB, th, tk))));
+  in(c, tauA: bitstring);
+  if tauA = mac(km(k), (tagA, th)) then
+  event bCommit(xA, me, ks(k)).
+query attacker(secA).
+query k: key; inj-event(aCommit(idA, idB, k)) ==> inj-event(bRunning(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new ktk: key;
+  out(c, (kempk(skA), kempk(skB), skA));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA))) )
+
+(* ===== Negative control: honest run is reachable ===== *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new ske: skey; new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, kempk(ske), ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, cte: ctT, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let sse = kemdec(ske, cte) in let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ek: pkey, ctB: ctT));
+  if ek <> kempk(skMe) && ek <> pkA then
+  let ssB = kemdec(skMe, ctB) in
+  new re[]: rand; new rA[]: rand; new nB[]: nonce;
+  let cte = kemct(ek, re) in let sse = kemss(ek, re) in
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ek, ctB), me, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, cte, ctA, tk, mac(km(k), (tagB, th, tk))));
+  in(c, tauA: bitstring);
+  if tauA = mac(km(k), (tagA, th)) then
+  event bCommit(xA, me, ks(k)).
+query k: key; event(bCommit(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new skC: skey; new ktk: key;
+  out(c, (kempk(skA), kempk(skB), skC));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA)))
+  | (!FogI(idA, skA, idC, kempk(skC))) | (!FogR(idB, skB, ktk, idC, kempk(skC))) )
+
+(* ===== Negative control: no key confirmation from A (attack expected) ===== *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new ske: skey; new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, kempk(ske), ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, cte: ctT, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let sse = kemdec(ske, cte) in let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ek: pkey, ctB: ctT));
+  if ek <> kempk(skMe) && ek <> pkA then
+  let ssB = kemdec(skMe, ctB) in
+  new re[]: rand; new rA[]: rand; new nB[]: nonce;
+  let cte = kemct(ek, re) in let sse = kemss(ek, re) in
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ek, ctB), me, nB, cte, ctA)) in
+  let k = kdf3(ssB, sse, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, cte, ctA, tk, mac(km(k), (tagB, th, tk))));
+  event bCommit(xA, me, ks(k)).
+query k: key; event(bCommit(idA, idB, k)) ==> event(aRunning(idA, idB, k)).
+process
+  new skA: skey; new skB: skey; new skC: skey; new ktk: key;
+  out(c, (kempk(skA), kempk(skB), skC));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA)))
+  | (!FogI(idA, skA, idC, kempk(skC))) | (!FogR(idB, skB, ktk, idC, kempk(skC))) )
+
+(* ===== Negative control: epoch mode, same-epoch keys leaked (attack expected; FS is epoch-granular) ===== *)
+set ignoreTypes = false.
+free c: channel.
+type ctT. type skey. type pkey. type rand. type key. type nonce.
+fun kempk(skey): pkey.
+fun kemct(pkey, rand): ctT.
+fun kemss(pkey, rand): key.
+reduc forall sk: skey, r: rand; kemdec(sk, kemct(kempk(sk), r)) = kemss(kempk(sk), r).
+fun h(bitstring): bitstring.
+fun mac(key, bitstring): bitstring.
+fun kdf3(key, key, key, bitstring): key.
+fun kdfE(key, key, bitstring): key.
+fun ks(key): key.  fun km(key): key.  fun kres(key): key.  fun kmacr(key): key.
+fun kdf2(key, nonce, nonce): key.
+fun kdfd(key, key, nonce, nonce): key.
+fun rat(key): key.
+fun hk(key, bitstring): key.
+fun senc(key, bitstring): bitstring.
+reduc forall k: key, m: bitstring; sdec(k, senc(k, m)) = m.
+fun k2b(key): bitstring [data].
+fun pk2b(pkey): bitstring [data].
+free idA, idB, idC, idD, idF, idV, tagA, tagB: bitstring.
+free secA: bitstring [private].
+event aRunning(bitstring, bitstring, key). event aCommit(bitstring, bitstring, key).
+event bRunning(bitstring, bitstring, key). event bCommit(bitstring, bitstring, key).
+let FogI(me: bitstring, skMe: skey, peer: bitstring, pkP: pkey) =
+  new rB: rand; new nA: nonce;
+  let ctB = kemct(pkP, rB) in let ssB = kemss(pkP, rB) in
+  let m1 = (me, peer, nA, ctB) in
+  out(c, m1);
+  in(c, (=peer, nB: nonce, ctA: ctT, tk: bitstring, tauB: bitstring));
+  let ssA = kemdec(skMe, ctA) in
+  let th = h((pk2b(kempk(skMe)), pk2b(pkP), m1, peer, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  if tauB = mac(km(k), (tagB, th, tk)) then
+  event aCommit(me, peer, ks(k));
+  event aRunning(me, peer, ks(k));
+  out(c, mac(km(k), (tagA, th)));
+  if peer = idB then out(c, senc(ks(k), secA)).
+let FogR(me: bitstring, skMe: skey, ktk: key, xA: bitstring, pkA: pkey) =
+  in(c, (=xA, =me, nA: nonce, ctB: ctT));
+  let ssB = kemdec(skMe, ctB) in
+  new rA[]: rand; new nB[]: nonce;
+  let ctA = kemct(pkA, rA) in let ssA = kemss(pkA, rA) in
+  let th = h((pk2b(pkA), pk2b(kempk(skMe)), (xA, me, nA, ctB), me, nB, ctA)) in
+  let k = kdfE(ssB, ssA, th) in
+  let tk = senc(ktk, (xA, k2b(kres(k)))) in
+  event bRunning(xA, me, ks(k));
+  out(c, (me, nB, ctA, tk, mac(km(k), (tagB, th, tk))));
+  in(c, tauA: bitstring);
+  if tauA = mac(km(k), (tagA, th)) then
+  event bCommit(xA, me, ks(k)).
+query attacker(secA).
+process
+  new skA: skey; new skB: skey; new skC: skey; new ktk: key; new skA2: skey; new skB2: skey;
+  out(c, (kempk(skA), kempk(skB), skC));
+  ( (!FogI(idA, skA, idB, kempk(skB))) | (!FogR(idB, skB, ktk, idA, kempk(skA)))
+  | (!FogI(idA, skA, idC, kempk(skC))) | (!FogR(idB, skB, ktk, idC, kempk(skC)))
+  | (phase 1; out(c, (skA, skB))) )
+

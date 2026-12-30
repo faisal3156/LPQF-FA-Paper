@@ -1,0 +1,61 @@
+attack,attempts,successful,detection_rate
+Replay of M1 (inside window),2000,0,100.0
+Replay of M1 (after window),2000,0,100.0
+Fog impersonation of A (no dk_A),2000,0,100.0
+Impersonation of B with dk_A known (KCI),2000,0,100.0
+MITM: random bit flip in M1,2000,0,100.0
+MITM: random bit flip in M2,2000,0,100.0
+KEM key substitution in M1,2000,0,100.0
+Ticket forgery,2000,0,100.0
+Replay of R1 / ticket reuse,2000,0,100.0
+Stolen ticket without K_res,2000,0,100.0
+Device impersonation (no K_D),2000,0,100.0
+Rogue fog (no dk_F),2000,0,100.0
+Handover: leaked visiting-fog key reused at A or C,100,0,100.0
+F2F forward secrecy (both static keys leaked),2000,0,100.0
+Device forward secrecy (dk_F + current K_D leaked),2000,0,100.0
+Device forward secrecy (fog DB leaked one epoch later),2000,0,100.0
+Fast path: device impersonation (no K_D),2000,0,100.0
+Fast path: replay,2000,0,100.0
+"Post-compromise healing (stolen K_D, one full auth)",2000,0,100.0
+"Active PCS: stolen K_D, adversary authenticates first (1 step)",2000,0,100.0
+"Active PCS: stolen K_D, adversary 3 steps ahead",2000,0,100.0
+"Active PCS: stolen K_D, adversary 12 steps ahead (> history)",2000,0,100.0
+"Active PCS: stolen K_D and extracted K_id, 12 steps ahead",2000,0,100.0
+"Forced quarantine after healing (stolen K_D, no K_id)",2000,0,100.0
+Forced quarantine after healing with secure-element answers stored during compromise,2000,0,100.0
+"Active PCS: stolen K_D, device's next contact on the fast path",2000,0,100.0
+Session linkage via pseudonym (20 sessions),100,0,100.0
+Replay of a recorded device request after the device moved on (inside window),2000,0,100.0
+Replay of a recorded device request after the device moved on (after window),2000,0,100.0
+"Epoch-key exposure: epoch-e key leaked, device heals in epoch e+1",2000,0,100.0
+"Long-term fog key leaked, device heals under the epoch key",2000,0,100.0
+Forged epoch-key delivery without K_i,2000,0,100.0
+Delayed delivery of a withheld request onto the grace step (device retransmitted),2000,0,100.0
+Delayed delivery of a withheld request onto the grace step (device sent a new request after the window),2000,0,100.0
+Delayed delivery of a withheld request onto a used step (device retransmitted),2000,0,100.0
+Delayed delivery of a withheld request onto a used step (device sent a new request after the window),2000,0,100.0
+Thief re-enters through the grace step after the device healed (retry binding),2000,0,100.0
+Thief copies the device's KEM ciphertext without the KEM secret (possession tag),2000,0,100.0
+"Thief impersonates the fog on the fast path, then re-uses the step after the device's full first use (first-use binding)",2000,0,100.0
+"Thief impersonates the fog over 3 fast contacts, then the device runs a full step (thief must be out)",2000,0,100.0
+Thief answers the device's identity challenge with a junk proof first (challenge burning),2000,0,100.0
+Thief holds a step skipped by a look-ahead acceptance (skipped steps count as used),2000,0,100.0
+Thief transplants a withheld device request onto another step it holds (tag bound to the pseudonym),2000,0,100.0
+[E] Replay of M1,2000,0,100.0
+[E] Fog impersonation of A (no epoch key),2000,0,100.0
+[E] Impersonation of B with A's epoch key (KCI),2000,0,100.0
+[E] MITM: bit flips in M1/M2,2000,0,100.0
+[E] Stale-epoch downgrade,2000,0,100.0
+[E] Forward secrecy after epoch rotation,200,0,100.0
+Legitimate F2F handshakes (false rejections),2000,0,
+Legitimate ticket re-authentications x3 (false rejections),500,0,
+Legitimate device authentications (false rejections),2000,0,
+Legitimate device auth. with lost replies (false rejections / false fork alarms),2000,0,
+"Legitimate device with 6 consecutive lost full replies, or 2 lost then a 3-epoch absence (false rejections / alarms / suspect entries)",201,0,
+"Legitimate device across epoch changes and a 3-epoch absence (false rejections / alarms, 13 auths each)",200,0,
+Control: stolen K_D without healing (success expected),200,200,
+Control: epoch key leaked and healing step in the same epoch (success expected),200,200,
+Control: fast-path fog impersonation + full contact with first-use binding disabled (rev. C rule; success expected),200,200,
+"Limitation: fast-path fog impersonation, thief accepted again after a legitimate FAST contact (success expected until the next full step)",200,200,
+Control: thief re-entry after heal with retry binding disabled (rev. B rule; success expected),200,200,
