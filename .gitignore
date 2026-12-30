@@ -1,0 +1,10 @@
+# build and run outputs
+lpqf_out/
+__pycache__/
+*.pyc
+*.elf
+log_*.txt
+.ipynb_checkpoints/
+# never commit credentials
+kaggle.json
+.env
