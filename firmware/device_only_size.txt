@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  41328	     24	   2752	  44104	   ac48	/home/claude/m4/lpqf_device_only_mps2.elf

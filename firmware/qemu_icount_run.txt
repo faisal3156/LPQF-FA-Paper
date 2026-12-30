@@ -1,0 +1,10 @@
+LPQF-FA device benchmark
+SELFTEST OK
+RESULT hmac_sha256_40B ticks=249 cyccnt=0
+RESULT fast_step_9hmac ticks=2296 cyccnt=0
+RESULT sha256_800B ticks=736 cyccnt=0
+RESULT mlkem512_encaps ticks=8659 cyccnt=0
+RESULT full_step ticks=11940 cyccnt=0
+RESULT identity_proof ticks=12618 cyccnt=0
+DONE
+qemu-system-arm: terminating on signal 15 from pid 14515 (timeout)
