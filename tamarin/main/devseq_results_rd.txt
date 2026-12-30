@@ -1,0 +1,3 @@
+  no_return (all-traces): verified (1655 steps)
+  left_requests_ended (all-traces): verified (431 steps)
+  fast_not_after_full (all-traces): verified (71 steps)
