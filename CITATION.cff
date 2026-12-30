@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these artifacts, please cite the paper below (citation details will be completed after publication)."
+title: "LPQF-FA artifacts: notebook, formal models, bounded checker and firmware"
+authors:
+  - family-names: Hayat
+    given-names: Rana Faisal
+    affiliation: "National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan"
+  - family-names: Ullah
+    given-names: Subhan
+    affiliation: "National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan"
+license: MIT
+version: "revision E"
+date-released: "2026-12-30"
+preferred-citation:
+  type: article
+  title: "LPQF-FA: Lightweight post-quantum, fork-aware device authentication for healthcare fog networks"
+  authors:
+    - family-names: Hayat
+      given-names: Rana Faisal
+    - family-names: Ullah
+      given-names: Subhan
+  journal: "Submitted to the Journal of Information Security and Applications"
+  year: 2026
